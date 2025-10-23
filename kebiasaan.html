@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 Kebiasaan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #F0D9FF 0%, #BFA2DB 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.321);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+        }
+
+        h1 {
+            color: #560764;
+            font-size: 1.8rem;
+            margin: 0;
+            transition: font-size 0.3s ease;
+        }
+
+        header.scrolled h1 {
+            font-size: 1.5rem;
+        }
+
+        .subtitle {
+            display: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem 3rem;
+        }
+
+        .intro {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(0);
+            transition: transform 0.3s;
+        }
+
+        .intro:hover {
+            transform: translateY(-5px);
+        }
+
+        .intro h2 {
+            color: #C886E5;
+            margin-bottom: 1rem;
+        }
+
+        .habits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .habit-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .habit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #F0D9FF, #BFA2DB);
+        }
+
+        .habit-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .habit-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #F0D9FF, #764ba2);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .habit-card h3 {
+            color: #C886E5;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .habit-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .cta {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta h2 {
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #F0D9FF, #764ba2, #560764);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(90, 0, 117, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(90, 0, 117, 0.175);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .habits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Tracker Styles */
+        .tracker-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .tracker-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tracker-header h2 {
+            color: #C886E5;
+            margin-bottom: 1rem;
+        }
+
+        .month-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .month-selector button {
+            background: linear-gradient(135deg, #F0D9FF, #764ba2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .month-selector button:hover {
+            transform: scale(1.1);
+        }
+
+        .month-selector span {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #764ba2;
+            min-width: 150px;
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .score-box {
+            background: linear-gradient(135deg, #F0D9FF, #764ba2);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .score-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 0.3rem;
+        }
+
+        .tracker-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 0;
+            overflow-x: auto;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+        }
+
+        .habit-column {
+            background: #f5f5f5;
+            border-right: 2px solid #e0e0e0;
+        }
+
+        .habit-header {
+            background: linear-gradient(135deg, #F0D9FF, #764ba2);
+            color: white;
+            padding: 1rem;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .habit-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 500;
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .days-container {
+            display: flex;
+            overflow-x: auto;
+        }
+
+        .day-column {
+            min-width: 50px;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .day-header {
+            background: linear-gradient(135deg, #F0D9FF, #764ba2);
+            color: white;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 2px solid #e0e0e0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkbox-cell {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checkbox-cell:hover {
+            background: #f0f0f0;
+        }
+
+        .checkbox-cell input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #560764;
+        }
+
+        @media (max-width: 768px) {
+            .tracker-grid {
+                grid-template-columns: 150px 1fr;
+            }
+
+            .habit-item {
+                font-size: 0.9rem;
+                padding: 0.8rem;
+            }
+
+            .score-display {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Gerakan 7 Kebiasaan Anak Indonesia Hebat</h1>
+        <p class="subtitle">Membangun Generasi Unggul dan Berkarakter</p>
+    </header>
+
+    <div class="container">
+        <div class="intro">
+            <h2>Apa itu Gerakan 7 Kebiasaan?</h2>
+            <p>Gerakan 7 Kebiasaan Anak Indonesia Hebat adalah program pembentukan karakter yang bertujuan untuk membangun generasi muda Indonesia yang berakhlak mulia, mandiri, dan berprestasi. Melalui 7 kebiasaan sederhana namun bermakna, anak-anak Indonesia diajak untuk menjadi pribadi yang lebih baik setiap harinya.</p>
+        </div>
+
+        <div class="habits-grid">
+            <div class="habit-card">
+                <div class="icon">🌅</div>
+                <div class="habit-number">1</div>
+                <h3>Bangun Pagi</h3>
+                <p>Memulai hari dengan bangun pagi untuk memiliki waktu yang cukup dalam mempersiapkan aktivitas dan meningkatkan produktivitas.</p>
+            </div>
+
+            <div class="habit-card">
+                <div class="icon">🙏</div>
+                <div class="habit-number">2</div>
+                <h3>Beribadah</h3>
+                <p>Menjalankan ibadah dan berdoa sesuai dengan keyakinan masing-masing untuk membentuk karakter spiritual yang kuat.</p>
+            </div>
+
+            <div class="habit-card">
+                <div class="icon">💪</div>
+                <div class="habit-number">3</div>
+                <h3>Berolahraga</h3>
+                <p>Melakukan aktivitas fisik secara rutin untuk menjaga kesehatan tubuh, meningkatkan stamina, dan kebugaran.</p>
+            </div>
+
+            <div class="habit-card">
+                <div class="icon">🥗</div>
+                <div class="habit-number">4</div>
+                <h3>Makan Sehat dan Bergizi</h3>
+                <p>Mengonsumsi makanan sehat dengan gizi seimbang untuk mendukung pertumbuhan dan perkembangan optimal.</p>
+            </div>
+
+            <div class="habit-card">
+                <div class="icon">📚</div>
+                <div class="habit-number">5</div>
+                <h3>Gemar Belajar</h3>
+                <p>Rajin belajar dan terus menambah ilmu pengetahuan untuk meraih prestasi dan masa depan yang cerah.</p>
+            </div>
+
+            <div class="habit-card">
+                <div class="icon">🤝</div>
+                <div class="habit-number">6</div>
+                <h3>Bermasyarakat</h3>
+                <p>Aktif bersosialisasi, peduli terhadap lingkungan sekitar, dan membangun hubungan baik dengan masyarakat.</p>
+            </div>
+
+            <div class="habit-card">
+                <div class="icon">😴</div>
+                <div class="habit-number">7</div>
+                <h3>Tidur Cepat</h3>
+                <p>Tidur tepat waktu dan cukup istirahat agar tubuh dan pikiran fresh untuk menghadapi aktivitas keesokan hari.</p>
+            </div>
+        </div>
+
+        <div class="cta">
+            <h2>Mari Mulai dari Sekarang!</h2>
+            <p>Menjadi Anak Indonesia Hebat dimulai dari kebiasaan-kebiasaan kecil yang konsisten. Yuk, terapkan 7 kebiasaan ini dalam kehidupan sehari-hari!</p>
+            <a href="#" class="cta-button" onclick="showTracker()">Mulai Sekarang</a>
+        </div>
+
+        <div id="tracker-section" style="display: none;">
+            <div class="tracker-container">
+                <div class="tracker-header">
+                    <h2>📊 Tracker Kebiasaan Bulanan</h2>
+                    <div class="month-selector">
+                        <button onclick="changeMonth(-1)">◀</button>
+                        <span id="current-month"></span>
+                        <button onclick="changeMonth(1)">▶</button>
+                    </div>
+                    <div class="score-display">
+                        <div class="score-box">
+                            <div class="score-label">Total Poin</div>
+                            <div class="score-value" id="total-score">0</div>
+                        </div>
+                        <div class="score-box">
+                            <div class="score-label">Tingkat</div>
+                            <div class="score-value" id="achievement-level">Pemula</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tracker-grid">
+                    <div class="habit-column">
+                        <div class="habit-header">Kebiasaan</div>
+                        <div class="habit-item">🌅 Bangun Pagi</div>
+                        <div class="habit-item">🙏 Beribadah</div>
+                        <div class="habit-item">💪 Berolahraga</div>
+                        <div class="habit-item">🥗 Makan Sehat</div>
+                        <div class="habit-item">📚 Gemar Belajar</div>
+                        <div class="habit-item">🤝 Bermasyarakat</div>
+                        <div class="habit-item">😴 Tidur Cepat</div>
+                    </div>
+                    <div class="days-container" id="days-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Gerakan 7 Kebiasaan Anak Indonesia Hebat</p>
+        <p>SteFandy</p>
+    </footer>
+
+    <script>
+        // Sticky header dengan efek blur
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Data tracker
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let trackerData = {};
+
+        // Load data dari storage
+        function loadData() {
+            const saved = JSON.parse(localStorage.getItem('habitTracker') || '{}');
+            trackerData = saved;
+        }
+
+        // Save data ke storage
+        function saveData() {
+            localStorage.setItem('habitTracker', JSON.stringify(trackerData));
+        }
+
+        // Tampilkan tracker
+        function showTracker() {
+            document.getElementById('tracker-section').style.display = 'block';
+            document.getElementById('tracker-section').scrollIntoView({ behavior: 'smooth' });
+            loadData();
+            renderTracker();
+            updateScore();
+        }
+
+        // Ganti bulan
+        function changeMonth(direction) {
+            currentMonth += direction;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderTracker();
+            updateScore();
+        }
+
+        // Render tracker
+        function renderTracker() {
+            const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            document.getElementById('current-month').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const container = document.getElementById('days-container');
+            container.innerHTML = '';
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayCol = document.createElement('div');
+                dayCol.className = 'day-column';
+
+                const header = document.createElement('div');
+                header.className = 'day-header';
+                header.textContent = day;
+                dayCol.appendChild(header);
+
+                for (let habit = 0; habit < 7; habit++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'checkbox-cell';
+
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    const key = `${currentYear}-${currentMonth}-${day}-${habit}`;
+                    checkbox.checked = trackerData[key] || false;
+                    checkbox.onchange = function() {
+                        trackerData[key] = this.checked;
+                        saveData();
+                        updateScore();
+                    };
+
+                    cell.appendChild(checkbox);
+                    dayCol.appendChild(cell);
+                }
+
+                container.appendChild(dayCol);
+            }
+        }
+
+        // Update score
+        function updateScore() {
+            let totalScore = 0;
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                for (let habit = 0; habit < 7; habit++) {
+                    const key = `${currentYear}-${currentMonth}-${day}-${habit}`;
+                    if (trackerData[key]) {
+                        totalScore += 10; // 10 poin per kebiasaan
+                    }
+                }
+            }
+
+            document.getElementById('total-score').textContent = totalScore;
+
+            // Tentukan level
+            let level = 'Pemula';
+            if (totalScore >= 2000) level = '🏆 Master';
+            else if (totalScore >= 1500) level = '⭐ Expert';
+            else if (totalScore >= 1000) level = '🎖️ Mahir';
+            else if (totalScore >= 500) level = '🥉 Berkembang';
+            else if (totalScore >= 100) level = '🌱 Belajar';
+
+            document.getElementById('achievement-level').textContent = level;
+        }
+
+        // Animasi saat scroll
+        const cards = document.querySelectorAll('.habit-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Efek hover pada nomor
+        document.querySelectorAll('.habit-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const number = this.querySelector('.habit-number');
+                number.style.transform = 'rotate(360deg) scale(1.2)';
+                number.style.transition = 'transform 0.5s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const number = this.querySelector('.habit-number');
+                number.style.transform = 'rotate(0deg) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
